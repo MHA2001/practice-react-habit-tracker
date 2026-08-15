@@ -1,41 +1,50 @@
 @import 'tailwindcss';
 
-@theme{
+@theme {
+  /* Mapping Theme Tokens for Tailwind Classes */
   --color-background: var(--color-background);
   --color-foreground: var(--color-foreground);
   --color-accent: var(--color-accent);
   --color-danger: var(--color-danger);
   --color-streak: var(--color-streak);
 
-  --color-text: var(--color-text);
-  --color-sub-text: var(--color-sub-text);
-  
-  --spacing-base: var(--spacing-base);
-  --spacing-sm: calc(0.5*var(--spacing-base));
-  --spacing-lg: calc(1.5*var(--spacing-base));
+  --color-text-main: var(--color-text-main);
+  --color-text-sub: var(--color-text-sub);
 
+  --color-day-disabled-bg: var(--color-day-disabled-bg);
+  --color-day-active-bg: var(--color-day-active-bg);
+  --color-day-disabled-text: var(--color-day-disabled-text);
+
+  --color-btn-disabled-bg: var(--color-btn-disabled-bg);
+  --color-btn-disabled-text: var(--color-btn-disabled-text);
+
+  /* Spacing Tokens */
+  --spacing-base: var(--spacing-base);
+  --spacing-sm: calc(0.5 * var(--spacing-base));
+  --spacing-lg: calc(1.5 * var(--spacing-base));
 }
 
 
-:root{
-  --color-background: rgb(24,24,27);
-  --color-foreground: rgb(38,38,41);
-  --color-accent: rgb(125,35,254);
-  --color-danger: rgb(93,24,38);
-  --color-streak: rgb(190,164,99);
+:root {
+  /* Core Colors */
+  --color-background: rgb(24, 24, 27);
+  --color-foreground: rgb(38, 38, 41);
+  --color-accent: rgb(125, 35, 254);
+  --color-danger: rgb(93, 24, 38);
+  --color-streak: rgb(190, 164, 99);
 
-  --color-text:#fff;
-  --color-sub-text:rgb(158, 157, 167);
+  /* Typography Colors */
+  --color-text-main: #ffffff;
+  --color-text-sub: rgb(158, 157, 167);
 
+  /* State / Element Specific Colors */
+  --color-day-disabled-bg: rgb(47, 46, 51);
+  --color-day-active-bg: rgb(64, 63, 73);
+  --color-day-disabled-text: rgb(69, 68, 73);
 
-  --color-bg-disable-day:rgb(47, 46, 51);
-  --color-bg-active-day: rgb(64, 63, 73);
-  --color--text-disable-day:rgb(69, 68, 73);
+  --color-btn-disabled-bg: rgb(56, 27, 95);
+  --color-btn-disabled-text: rgb(101, 87, 115);
 
-  --color--bg-disable-button: rgb(56, 27, 95);
-  --color--text-disable-button: rgb(101, 87, 115);
-
-
+  /* Spacing Base */
   --spacing-base: 16px;
-
 }
