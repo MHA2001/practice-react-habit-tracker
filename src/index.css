@@ -1,1 +1,41 @@
-@import 'tailwindcss'
+@import 'tailwindcss';
+
+@theme{
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-accent: var(--color-accent);
+  --color-danger: var(--color-danger);
+  --color-streak: var(--color-streak);
+
+  --color-text: var(--color-text);
+  --color-sub-text: var(--color-sub-text);
+  
+  --spacing-base: var(--spacing-base);
+  --spacing-sm: calc(0.5*var(--spacing-base));
+  --spacing-lg: calc(1.5*var(--spacing-base));
+
+}
+
+
+:root{
+  --color-background: rgb(24,24,27);
+  --color-foreground: rgb(38,38,41);
+  --color-accent: rgb(125,35,254);
+  --color-danger: rgb(93,24,38);
+  --color-streak: rgb(190,164,99);
+
+  --color-text:#fff;
+  --color-sub-text:rgb(158, 157, 167);
+
+
+  --color-bg-disable-day:rgb(47, 46, 51);
+  --color-bg-active-day: rgb(64, 63, 73);
+  --color--text-disable-day:rgb(69, 68, 73);
+
+  --color--bg-disable-button: rgb(56, 27, 95);
+  --color--text-disable-button: rgb(101, 87, 115);
+
+
+  --spacing-base: 16px;
+
+}
