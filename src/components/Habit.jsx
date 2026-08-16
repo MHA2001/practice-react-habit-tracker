@@ -1,8 +1,7 @@
 import Day from './Day';
 import { useHabits } from '../hooks/useHabits';
 
-export default function Habit({ title, streak, id, weekDays, createdAt }) {
-	//this object must get created form dateRange
+export default function Habit({ title, streak, id, weekDays, createdAt, doneDays }) {
 
 	const { removeHabit } = useHabits();
 
@@ -42,8 +41,10 @@ export default function Habit({ title, streak, id, weekDays, createdAt }) {
 							key={index}
 							name={value.name}
 							number={value.number}
-							dayDate = {value.date}
+							dayDate={value.date}
 							dayStart={createdAt}
+							isDone={doneDays.includes(value.date.toDateString())}
+							habitId= {id}
 						/>
 					))}
 			</div>

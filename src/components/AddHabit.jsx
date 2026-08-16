@@ -14,7 +14,7 @@ function AddHabit() {
 			id:new Date().toISOString(),
 			createdAt: new Date(),
 			streak: 0,
-			doneDays: {},
+			doneDays: [],
 		};
 
 		addHabit(newHabit)
