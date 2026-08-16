@@ -1,4 +1,4 @@
-import { createContext, useReducer } from 'react';
+import { createContext, useEffect, useReducer } from 'react';
 
 const HabitContext = createContext(null);
 
@@ -30,8 +30,23 @@ function habitsReducers(state, action) {
 	}
 }
 
+function getInitialHabits(){
+	try{
+		const localData  = localStorage.getItem('habits');
+		return localData ? JSON.parse(localData) : [];
+	}catch(error){
+		console.error('error from reading LocalStorage', error)
+		return []
+	}
+}
+
 export function HabitContextProvider({ children }) {
-	const [habits, dispatch] = useReducer(habitsReducers, []);
+
+	const [habits, dispatch] = useReducer(habitsReducers, getInitialHabits());
+
+	useEffect(()=>{
+		localStorage.setItem('habits', JSON.stringify(habits))
+	}, [habits])
 
 	function addHabit(habit) {
 		dispatch({ type: 'ADD_HABIT', habit });
