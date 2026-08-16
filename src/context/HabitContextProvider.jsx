@@ -24,8 +24,8 @@ export function HabitContextProvider({ children }) {
 	}
 
 	function removeHabit(id) {
-
-		dispatch({ type: 'REMOVE_HABIT', id: Number(id) });
+		
+		dispatch({ type: 'REMOVE_HABIT', id: id });
 	}
 
 	const habitContext = {
