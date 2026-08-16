@@ -10,6 +10,20 @@ function habitsReducers(state, action) {
 		case 'REMOVE_HABIT': {
 			return state.filter((habit) => habit.id !== action.id);
 		}
+		case 'TOGGLE_HABIT': {
+			return state.map(habit=>{
+				if(habit.id === action.id){
+					const isAlreadyDone = habit.doneDays.includes(action.date)
+					return {
+						...habit,
+						doneDays: isAlreadyDone
+							? habit.doneDays.filter((day) => day !== action.date)
+							: [...habit.doneDays, action.date],
+					};
+				}
+				return habit
+			})
+		}
 		default: {
 			return state;
 		}
@@ -24,18 +38,25 @@ export function HabitContextProvider({ children }) {
 	}
 
 	function removeHabit(id) {
-		
 		dispatch({ type: 'REMOVE_HABIT', id: id });
+	}
+
+	function toggleHabit(id, date) {
+		dispatch({ type: 'TOGGLE_HABIT', id, date: date.toDateString() });
 	}
 
 	const habitContext = {
 		habits: habits,
 		addHabit,
 		removeHabit,
+		toggleHabit,
 	};
 
-	return <HabitContext.Provider value={habitContext}>{children}</HabitContext.Provider>;
+	return (
+		<HabitContext.Provider value={habitContext}>
+			{children}
+		</HabitContext.Provider>
+	);
 }
-
 
 export default HabitContext;
