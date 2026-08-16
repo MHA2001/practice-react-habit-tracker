@@ -1,24 +1,45 @@
-import Button from './Button';
+import { getDayStatus } from '../utilities/getDate';
 
-export default function Day({ weekDay, dateDay }) {
-	const today = 9;
-	const isToday = dateDay == today;
-	const isBefore = dateDay < today;
-	const isAfter = dateDay > today;
-	const isDone = true;
+export default function Day({ name, number, dayDate, dayStart, isDone }) {
+	const { isStarted, isToday, isBefore, isAfter } = getDayStatus(dayDate, dayStart);
+	
+	function dayStyle() {
+		const activeClasses = 
+			'hover:opacity-90 active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-white cursor-pointer';
+		const disabledClasses = 'bg-day-disabled-bg text-day-disabled-text';
+		const todayClasses = 'border-2';
+		const doneClasses = 'bg-accent text-text-main';
+		const notDoneClasses = 'bg-day-active-bg text-text-sub';
+		
+		if (!isStarted || isAfter) {
+			return disabledClasses;
+		}
+
+		if (isToday && isDone) {
+			return `${todayClasses} ${doneClasses} ${activeClasses}`;
+		}
+
+		if (isToday) {
+			return `${todayClasses}  ${notDoneClasses} ${activeClasses}`;
+		}
+
+		if (isBefore && isDone) {
+			return `${doneClasses} ${activeClasses}`;
+		}
+
+		if (isBefore) {
+			return `${notDoneClasses} ${activeClasses}`;
+		}
+
+		return '';
+	}
 
 	return (
-		<Button
-			className={` min-w-20 flex-1 py-4 text-center rounded-xl
-      ${isToday ? 'border-2 bg-day-active-bg text-text-sub' : ''}
-      ${isToday && isDone ? 'bg-accent text-text-main' : ''}
-      ${isBefore ? 'bg-day-active-bg text-text-sub' : ''}
-      ${isBefore && isDone ? 'bg-accent text-text-main' : ''}
-      ${isAfter ? 'bg-day-disabled-bg text-day-disabled-text' : ''}
-      `}
+		<div
+			className={`min-w-20 flex-1 py-4 text-center rounded-xl ${dayStyle()}`}
 		>
-			<p>{weekDay}</p>
-			<p>{dateDay}</p>
-		</Button>
+			<p>{name}</p>
+			<p>{number}</p>
+		</div>
 	);
 }

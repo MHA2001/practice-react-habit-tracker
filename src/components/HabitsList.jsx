@@ -4,13 +4,15 @@ import { useHabits } from "../hooks/useHabits";
 	// const habits = []
 
 
- function HabitsList() {
+ function HabitsList({ weekDays }) {
 		const { habits } = useHabits();
-		return <section aria-label="Habits" className="mt-lg space-y-base">
-		{
-			habits.map((habit)=><Habit key={habit.id} {...habit} />)
-		}
-		</section>;
+		return (
+			<section aria-label='Habits' className='mt-lg space-y-base'>
+				{habits.map((habit) => (
+					<Habit key={habit.id} {...habit} weekDays={weekDays} />
+				))}
+			</section>
+		);
  };
 
 
