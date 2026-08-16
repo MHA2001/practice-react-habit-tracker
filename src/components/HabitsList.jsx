@@ -1,21 +1,14 @@
 import Habit from "./Habit";
+import { useHabits } from "../hooks/useHabits";
 
-const habits = [
-	{
-		title: 'practice CSS',
-		streak: '2',
-	},
-	{
-		title: 'Play Guitar',
-		streak: '11',
-	},
-];
+	// const habits = []
 
 
  function HabitsList() {
+		const { habits } = useHabits();
 		return <section aria-label="Habits" className="mt-lg space-y-base">
 		{
-			habits.map((habit,key)=><Habit key={key} {...habit} />)
+			habits.map((habit)=><Habit key={habit.id} {...habit} />)
 		}
 		</section>;
  };
