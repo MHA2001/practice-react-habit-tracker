@@ -36,15 +36,15 @@ export default function Habit({ title, streak, id, weekDays, createdAt, doneDays
 			</div>
 			<div className='flex gap-sm overflow-x-auto snap-x '>
 				{weekDays &&
-					weekDays.map((value, index) => (
+					weekDays.map((value,) => (
 						<Day
-							key={index}
+							key={value.date.toISOString()}
 							name={value.name}
 							number={value.number}
 							dayDate={value.date}
 							dayStart={createdAt}
 							isDone={doneDays.includes(value.date.toDateString())}
-							habitId= {id}
+							habitId={id}
 						/>
 					))}
 			</div>
