@@ -29,7 +29,7 @@ function getWeekDays(date) {
 		const date = new Date(monday);
 		date.setDate(monday.getDate() + index);
 
-		return {name: dayName, number:date.getDate(), date:date};
+		return { name: dayName, number: date.getDate(), date: date };
 	});
 }
 
@@ -58,3 +58,34 @@ export function getDayStatus(dayDate, dayStart) {
 		isAfter: day > today,
 	};
 }
+
+export function getStreak(doneDays) {
+	if (!doneDays || doneDays.length === 0) return 0;
+
+	const sortedTimestamps = [...doneDays]
+		.map((date) => startOfDay(new Date(date)).getTime())
+		.sort((a, b) => b - a);
+
+	const todayTime = startOfDay(new Date()).getTime();
+	const oneDayMs = 24 * 60 * 60 * 1000;
+
+	let streak = 0;
+	let expectedTime = todayTime;
+
+	for (let i = 0; i < sortedTimestamps.length; i++) {
+		const time = sortedTimestamps[i];
+
+		if (time === expectedTime) {
+			streak++;
+			expectedTime -= oneDayMs;
+		} else if (i === 0 && time === expectedTime - oneDayMs) {
+			streak++;
+			expectedTime -= 2 * oneDayMs;
+		} else {
+			break;
+		}
+	}
+
+	return streak;
+}
+
