@@ -1,17 +1,19 @@
 import Button from './Button';
 import { useHabits } from '../hooks/useHabits';
+import { useState } from 'react';
 
 function AddHabit() {
 	const { addHabit } = useHabits();
+	const [title, setTitle] = useState('');
 
 	function handleAddHabit(e) {
 		e.preventDefault();
-		const form = e.target;
-		const newHabitTitle = form.elements['addHabit'].value;
+
+		if(title.trim() === '') return
 
 		const newHabit = {
-			title: newHabitTitle,
-			id:new Date().toISOString(),
+			title: title,
+			id: new Date().toISOString(),
 			createdAt: new Date(),
 			streak: 0,
 			doneDays: [],
@@ -19,8 +21,9 @@ function AddHabit() {
 
 		addHabit(newHabit)
 		
-		form.reset();
+		setTitle('')
 	}
+
 
 	return (
 		<form
@@ -32,13 +35,19 @@ function AddHabit() {
 				Add new habit
 			</label>
 			<input
+				value={title}
+				onChange={(e) => setTitle(e.target.value)}
 				id='new-habit-input'
 				name='addHabit'
 				type='text'
 				placeholder='New habit...'
 				className='flex-1 px-4 py-2 rounded-lg bg-foreground focus-visible:outline-2 focus-visible:outline-white w-full'
 			/>
-			<Button type='submit' className='w-full sm:w-fit'>
+			<Button
+				type='submit'
+				className='w-full sm:w-fit'
+				disabled={title.trim() === ''}
+			>
 				Add Habit
 			</Button>
 		</form>
