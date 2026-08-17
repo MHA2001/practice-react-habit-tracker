@@ -29,7 +29,7 @@ export default function Habit({ title, streak, id, weekDays, createdAt, doneDays
 					type='button'
 					onClick={handleDeleteHabit}
 					aria-label={`Delete ${title} habit`}
-					className='text-danger font-bold cursor-pointer hover:text-red-600'
+					className='px-2 py-1 rounded-sm text-danger font-bold cursor-pointer hover:bg-danger hover:text-white'
 				>
 					Delete
 				</button>
